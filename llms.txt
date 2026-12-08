@@ -1,0 +1,36 @@
+# open201miles / 201miles-delegation-authority
+
+> Fail-closed issuance contracts for scoped 201miles delegation grants and capture authority.
+
+Last-checked: 2026-09-22
+Test-suite: 100% passed (pytest, Python 3.12)
+
+## Summary
+
+`201miles-delegation-authority` provides narrowly scoped issuer boundaries for signed 201miles grants. It isolates signing responsibilities from policy stores, evidence collectors, control surfaces, and private user-model evidence stores.
+
+## Key Architecture & Security Principles
+
+- **Separation of Roles**: Activation signer and capture signer operate with distinct cryptographic roles and fingerprints.
+- **Fail-Closed Verification**: `AuthorityResolver` verifies canonical receipts and returns an exact request projection before grant issuance.
+- **Strict Custody Boundary**: `KeyCustody` exposes only public descriptors and signing operations; non-public signing bytes and filesystem paths are not contract data.
+- **Content Idempotency**: Content-bound requests yield deterministic nonces and grant IDs. Exactly-once consumption still requires an external atomic collector ledger.
+- **Input Sanitization**: Raw prompts, raw sessions, non-public signing material, key paths, and credentials are rejected from all contract inputs.
+- **Cloud Safety**: Issuance receipts default to `capture_active: false` in cloud environments.
+- **10 Governance Invariants**: 100% Local-First & Zero-Egress, Non-Elevation, KeyCustody Isolation, Disjoint Roles, Exact Receipt Binding, Authenticated Metadata, Bounded CLI Inputs, Safe Defaults, External Single-Use Consumption, Cross-Platform Parity.
+- **Target Personas**: Autonomous Agent Systems Engineers, Zero-Trust AI Architects, Sovereign Infrastructure Developers, and Pipeline Governance Engineers.
+- **Statutory Notice (§ 521 BGB)**: Gratuitous open-source provision with liability limited to intent and gross negligence; 48-hour security response SLA.
+
+## Primary Documentation & References
+
+- [README.md](README.md): Project overview, contract details, 18-point quick navigation, comparative matrix, and developer guide (English).
+- [README_de.md](README_de.md): Deutsche Projektdokumentation, 18-Punkte-Schnellnavigation, Vergleichsmatrix und Betriebsvorgaben.
+- [NOTICE](NOTICE): Canonical root copyright attribution, open-bricks umbrella declaration, and license pointer.
+- [ARCHITECTURE.md](ARCHITECTURE.md): System architecture, delegation hierarchy, and cryptographic workflows.
+- [SECURITY.md](SECURITY.md): Security policy, custody boundaries, 48h response SLA, and vulnerability reporting.
+- [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md): Comprehensive dependency audit, Level 1 SBOM invariant matrix, 100% permissive licensing, and zero copyleft verification.
+- [CHANGELOG.md](CHANGELOG.md): Release history and maintenance records.
+- [pyproject.toml](pyproject.toml): Build system configuration, PEP 621 metadata, license-files, 20 topics, and dependencies.
+- [schemas/](schemas/): JSON schemas for capture grant requests, provider-consumer activations, and authority trust.
+- [src/miles201_delegation_authority/](src/miles201_delegation_authority/): Core implementation.
+- [tests/](tests/): Test suite verifying capture grants, activation validation, metadata contracts, and failure modes.

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.open201miles.dev/provider-consumer-activation.v1.schema.json",
+  "title": "201miles provider consumer activation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "activation_id", "authority_source_decision", "system_id",
+    "host_id", "provider_code", "consumer_code", "action_code",
+    "purpose_codes", "sensitivity_codes", "retention_codes",
+    "capture_authority", "issuer", "issued_at", "not_before", "expires_at",
+    "review_at", "signature_algorithm", "signature"
+  ],
+  "properties": {
+    "schema": {"const": "201miles.provider-consumer-activation.v1"},
+    "activation_id": {"type": "string", "pattern": "^pa-[0-9a-f]{64}$"},
+    "authority_source_decision": {"const": "D-20260731-004"},
+    "system_id": {"$ref": "#/$defs/code"},
+    "host_id": {"$ref": "#/$defs/code"},
+    "provider_code": {"const": "clutch"},
+    "consumer_code": {"const": "prompt-evidence-collector"},
+    "action_code": {"const": "prompt-evidence.capture"},
+    "purpose_codes": {"type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": {"enum": ["prompt-canonicalization", "workflow-extraction", "skill-extraction", "private-forensic-review"]}},
+    "sensitivity_codes": {"type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": {"enum": ["private", "restricted"]}},
+    "retention_codes": {"type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": {"enum": ["session", "local-review", "until-curated", "legal-hold"]}},
+    "capture_authority": {"$ref": "#/$defs/keyRef"},
+    "issuer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "key_id", "key_fingerprint"],
+      "properties": {
+        "id": {"$ref": "#/$defs/code"},
+        "key_id": {"$ref": "#/$defs/keyId"},
+        "key_fingerprint": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "issued_at": {"type": "string", "format": "date-time"},
+    "not_before": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "review_at": {"type": "string", "format": "date-time"},
+    "signature_algorithm": {"const": "ed25519"},
+    "signature": {"type": "string", "minLength": 88, "maxLength": 88}
+  },
+  "$defs": {
+    "code": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:/-]{1,127}$"},
+    "keyId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "keyRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key_id", "key_fingerprint"],
+      "properties": {
+        "key_id": {"$ref": "#/$defs/keyId"},
+        "key_fingerprint": {"$ref": "#/$defs/hash"}
+      }
+    }
+  }
+}
+

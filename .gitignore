@@ -1,0 +1,62 @@
+__pycache__/
+*.pyc
+*.py[cod]
+.env
+*.db
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+.wheel-smoke/
+wheelhouse/
+.venv/
+.idea/
+.vscode/
+data/
+build/
+dist/
+*.egg-info/
+
+# Multi-Host Sync & Lock Files
+*.sync-conflict-*
+*.conflict
+*-CONFLIT-*
+*-conflict-*
+*.sync-temp-*
+*conflicted copy*
+* (kopie)*
+* (copy)*
+* (Kopie)*
+* (Copy)*
+LOCK
+LOCK.*
+LOCK*.txt
+LOCK.user.*
+LOCK.until.*
+LOCK.condition.*
+LOCK.permissions.json
+.automation-lock
+*.lock
+!package-lock.json
+uv.lock
+
+# Test, Typecheck & Build Caches
+.hypothesis/
+.turbo/
+.nyc_output/
+.mypy_cache/
+.tox/
+
+# Temporary & Editor Artifacts
+*.tmp
+*.bak
+*.swp
+*~
+*.log
+
+# Patch & merge artifacts
+*.orig
+*.rej

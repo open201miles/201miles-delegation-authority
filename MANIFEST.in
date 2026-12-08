@@ -1,0 +1,8 @@
+include README_de.md
+include ARCHITECTURE.md
+include SECURITY.md
+include CHANGELOG.md
+include RELEASE_GATE.md
+include THIRD_PARTY_LICENSES.md
+include llms.txt
+recursive-include schemas *.schema.json

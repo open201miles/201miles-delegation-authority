@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.open201miles.dev/capture-grant-issuance-request.v1.schema.json",
+  "title": "201miles capture grant issuance request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "request_id", "system_id", "host_id", "provider_code",
+    "consumer_code", "action_code", "purpose_code", "locator",
+    "capture_policy", "resolver_binding", "authority", "requested_at",
+    "not_before", "expires_at", "one_shot", "max_captures"
+  ],
+  "properties": {
+    "schema": {"const": "201miles.capture-grant-issuance-request.v1"},
+    "request_id": {"type": "string", "pattern": "^ir-[0-9a-f]{64}$"},
+    "system_id": {"$ref": "#/$defs/code"},
+    "host_id": {"$ref": "#/$defs/code"},
+    "provider_code": {"const": "clutch"},
+    "consumer_code": {"const": "prompt-evidence-collector"},
+    "action_code": {"const": "prompt-evidence.capture"},
+    "purpose_code": {"enum": ["prompt-canonicalization", "workflow-extraction", "skill-extraction", "private-forensic-review"]},
+    "locator": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "locator_id", "content_hash"],
+      "properties": {
+        "schema": {"const": "201miles.prompt-evidence-locator.v2"},
+        "locator_id": {"type": "string", "pattern": "^loc-[0-9a-f]{64}$"},
+        "content_hash": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "capture_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sensitivity_code", "retention_code", "promotion_status"],
+      "properties": {
+        "sensitivity_code": {"enum": ["private", "restricted"]},
+        "retention_code": {"enum": ["session", "local-review", "until-curated", "legal-hold"]},
+        "promotion_status": {"const": "not-reviewed"}
+      }
+    },
+    "resolver_binding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["component_code", "source_pin", "adapter_sha256", "runtime_receipt_sha256"],
+      "properties": {
+        "component_code": {"const": "clutch"},
+        "source_pin": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "adapter_sha256": {"$ref": "#/$defs/hash"},
+        "runtime_receipt_sha256": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "authority": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_code", "source_ref_hash", "source_content_hash", "resolution_receipt_id", "resolution_receipt_sha256"],
+      "properties": {
+        "source_code": {"enum": ["explicit-user-decision", "explicit-capture-policy", "delegated-decision-avatar"]},
+        "source_ref_hash": {"$ref": "#/$defs/hash"},
+        "source_content_hash": {"$ref": "#/$defs/hash"},
+        "resolution_receipt_id": {"type": "string", "pattern": "^ar-[0-9a-f]{64}$"},
+        "resolution_receipt_sha256": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "requested_at": {"type": "string", "format": "date-time"},
+    "not_before": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "one_shot": {"const": true},
+    "max_captures": {"const": 1}
+  },
+  "$defs": {
+    "code": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:/-]{1,127}$"},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}
+

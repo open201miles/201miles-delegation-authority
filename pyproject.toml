@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "201miles-delegation-authority"
+version = "0.2.4"
+description = "Fail-closed issuance contracts for scoped 201miles delegation grants"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md"]
+authors = [{ name = "Lukas Geiger" }]
+dependencies = ["cryptography>=43"]
+keywords = [
+    "access-control",
+    "agent-framework",
+    "authorization",
+    "cryptography",
+    "delegation",
+    "developer-tools",
+    "ed25519",
+    "201miles",
+    "open201miles",
+    "fail-closed",
+    "governance",
+    "local-first",
+    "offline-first",
+    "open-bricks",
+    "python",
+    "security",
+    "signing-contracts",
+    "verification",
+    "zero-egress",
+    "zero-trust",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/open201miles/201miles-delegation-authority"
+Documentation = "https://github.com/open201miles/201miles-delegation-authority/blob/main/README.md"
+Repository = "https://github.com/open201miles/201miles-delegation-authority.git"
+Issues = "https://github.com/open201miles/201miles-delegation-authority/issues"
+"Bug Tracker" = "https://github.com/open201miles/201miles-delegation-authority/issues"
+Changelog = "https://github.com/open201miles/201miles-delegation-authority/blob/main/CHANGELOG.md"
+Security = "https://github.com/open201miles/201miles-delegation-authority/blob/main/SECURITY.md"
+Notice = "https://github.com/open201miles/201miles-delegation-authority/blob/main/NOTICE"
+"Third-Party Licenses" = "https://github.com/open201miles/201miles-delegation-authority/blob/main/THIRD_PARTY_LICENSES.md"
+"LLM Ready" = "https://github.com/open201miles/201miles-delegation-authority/blob/main/llms.txt"
+Parent-Org = "https://github.com/open201miles"
+Umbrella = "https://github.com/open-bricks"
+"Parent Organization" = "https://github.com/open201miles"
+"Umbrella Ecosystem" = "https://github.com/open-bricks"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "build>=1.2", "twine>=5"]
+
+[project.scripts]
+201miles-delegation-authority = "miles201_delegation_authority.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/201miles-delegation-authority" = ["NOTICE", "README_de.md", "ARCHITECTURE.md", "SECURITY.md", "RELEASE_GATE.md", "THIRD_PARTY_LICENSES.md", "llms.txt"]
+"share/201miles-delegation-authority/schemas" = ["schemas/*.schema.json"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -v --basetemp=.pytest_tmp"
+testpaths = ["tests"]
+pythonpath = ["src"]
+norecursedirs = [".git", ".pytest_cache", "__pycache__", "build", "dist", ".venv"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
