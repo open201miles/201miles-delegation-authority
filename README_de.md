@@ -205,9 +205,9 @@ Version 0.2.0 verschärft die Bibliotheksschnittstelle absichtlich: `AuthorityRe
 Das aktuelle Profil bleibt auf eine Provider-/Consumer-Route und eine Governance-Entscheidung festgelegt. Es ist ein experimenteller Integrationsvertrag, keine allgemeine Delegationsautorität und kein Claim eines produktiven Deployments.
 
 Für Sicherheitsfragen, Schwachstellenmeldungen und Audit-Anfragen:
-- **Sicherheitskontakte**: `security@open-bricks.org`, `lukas@open-bricks.org`, `support@lukasgeiger.com`
-- **Reaktions-SLA**: Bestätigung innerhalb von **48 Stunden** (`48h-Eingangsbestätigungs-SLA`).
-- **Triage-Zusage**: Erste Risikobewertung innerhalb von **5 Werktagen** (`5-Werktage-Triage-Zusage`).
+- **Sicherheitskontakt**: GitHub-Meldeformular oder, falls private Meldungen nicht aktiviert sind, eine [detailfreie Kontaktanfrage](https://github.com/open201miles/201miles-delegation-authority/issues/new?title=Security%20contact%20request) (kein überwachtes Postfach).
+- **Reaktionsziel**: Bestätigung innerhalb von **48 Stunden** (`48h-Eingangsbestätigungs-Ziel`, Bemühensziel).
+- **Triage-Ziel**: Erste Risikobewertung innerhalb von **5 Werktagen** (`5-Werktage-Triage-Ziel`, Bemühensziel).
 - **Sicherheitsmeldungen**: Vertraulich über [GitHub Security Advisories](https://github.com/open201miles/201miles-delegation-authority/security/advisories).
 - Vollständige Details: [`SECURITY.md`](SECURITY.md).
 

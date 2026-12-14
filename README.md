@@ -205,9 +205,9 @@ Version 0.2.0 intentionally tightens the library interface: `AuthorityResolver.v
 The current profile remains fixed to one provider/consumer route and governance decision. It is an experimental integration contract, not a general-purpose delegation authority and not a production deployment claim.
 
 For security concerns, vulnerability disclosures, and auditing:
-- **Security Contacts**: `security@open-bricks.org`, `lukas@open-bricks.org`, `support@lukasgeiger.com`
-- **Response SLA**: Initial acknowledgement within **48 hours** (`48h response SLA`).
-- **Triage Commitment**: Initial assessment and impact triage within **5 business days** (`5-business-day triage commitment`).
+- **Security Contact**: GitHub advisory form, or a [detail-free contact request](https://github.com/open201miles/201miles-delegation-authority/issues/new?title=Security%20contact%20request) if private reporting is not enabled (no monitored mailbox).
+- **Response target**: Initial acknowledgement within **48 hours** (`48h response target`, best effort).
+- **Triage target**: Initial assessment and impact triage within **5 business days** (`5-business-day triage target`, best effort).
 - **Advisories**: Private reporting via [GitHub Security Advisories](https://github.com/open201miles/201miles-delegation-authority/security/advisories).
 - Full details: [`SECURITY.md`](SECURITY.md).
 

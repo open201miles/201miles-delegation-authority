@@ -205,8 +205,16 @@ def test_security_policy_and_offline_invariants():
 
     assert "Security Policy" in content
     assert "Sicherheitsrichtlinie" in content
-    assert "support@lukasgeiger.com" in content
-    assert "lukas@open-bricks.org" in content
+    repo = "https://github.com/open201miles/201miles-delegation-authority"
+    assert content.count(f"{repo}/security/advisories/new") == 2
+    assert content.count(f"{repo}/issues/new?title=Security%20contact%20request") == 2
+    assert "no monitored security mailbox" in content
+    coc = (REPO_ROOT / "CODE_OF_CONDUCT.md").read_text(encoding="utf-8")
+    assert f"{repo}/issues/new?title=Conduct%20contact%20request" in coc
+    for doc_name in ("SECURITY.md", "CODE_OF_CONDUCT.md", "README.md", "README_de.md"):
+        doc = (REPO_ROOT / doc_name).read_text(encoding="utf-8")
+        for dead in ("@ellmos.ai", "@open-bricks.org", "@lukasgeiger.com"):
+            assert dead not in doc, f"{doc_name} names dead address {dead}"
     assert "Local-First" in content
     assert "Zero-Egress" in content
     assert "KeyCustody" in content
@@ -325,15 +333,15 @@ def test_governance_invariants_10_points_matrix():
 
 
 def test_security_sla_triage_and_open_bricks_contact():
-    """Verify SECURITY.md includes umbrella contact and 5-business-day triage commitment."""
+    """Verify SECURITY.md states the 48h / 5-business-day targets as best-effort."""
     sec_path = REPO_ROOT / "SECURITY.md"
     content = sec_path.read_text(encoding="utf-8")
 
-    assert "security@open-bricks.org" in content
     assert "5 business days" in content
     assert "5 Werktagen" in content
-    assert "5-business-day triage commitment" in content
-    assert "5-Werktage-Triage-Zusage" in content
+    assert "5-business-day triage target" in content
+    assert "5-Werktage-Triage-Ziel" in content
+    assert "not a contractual guarantee" in content
 
 
 def test_ci_bytecode_compilation_gate():
