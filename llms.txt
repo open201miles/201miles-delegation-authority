@@ -27,7 +27,7 @@ Test-suite: 100% passed (pytest, Python 3.12)
 - [README_de.md](README_de.md): Deutsche Projektdokumentation, 18-Punkte-Schnellnavigation, Vergleichsmatrix und Betriebsvorgaben.
 - [NOTICE](NOTICE): Canonical root copyright attribution, open-bricks umbrella declaration, and license pointer.
 - [ARCHITECTURE.md](ARCHITECTURE.md): System architecture, delegation hierarchy, and cryptographic workflows.
-- [SECURITY.md](SECURITY.md): Security policy, custody boundaries, 48h response SLA, and vulnerability reporting.
+- [SECURITY.md](SECURITY.md): Security policy, custody boundaries, 48h response target, and vulnerability reporting.
 - [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md): Comprehensive dependency audit, Level 1 SBOM invariant matrix, 100% permissive licensing, and zero copyleft verification.
 - [CHANGELOG.md](CHANGELOG.md): Release history and maintenance records.
 - [pyproject.toml](pyproject.toml): Build system configuration, PEP 621 metadata, license-files, 20 topics, and dependencies.

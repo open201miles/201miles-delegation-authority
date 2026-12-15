@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security contact fallback - 2026-12-14
+- `SECURITY.md`, `CODE_OF_CONDUCT.md`, `README.md` and `README_de.md` no longer name `security@open-bricks.org`, `lukas@open-bricks.org` and `support@lukasgeiger.com`, which do not accept mail. Reports go through the GitHub advisory form; if private reporting is not enabled, through a detail-free "Security contact request" issue (for conduct: "Conduct contact request"). There is no monitored mailbox. The 48-hour / 5-business-day times are best-effort targets, not a contractual guarantee. `tests/test_metadata.py` checks the links and the absence of the dead addresses (no new test function).
+
 ### Added
 - Canonical root `NOTICE` attribution file declaring Lukas Geiger copyright, open201miles membership, open-bricks umbrella, MIT License, and third-party transparency pointer.
 - Standardized 18-point Quick Navigation architecture (`Quick Navigation` / `Schnellnavigation`) with reciprocal dual HTML anchors (`#sec-01` .. `#sec-18`) across `README.md` and `README_de.md`.

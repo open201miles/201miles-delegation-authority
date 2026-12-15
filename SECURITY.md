@@ -28,15 +28,16 @@
 | 0.2.x | :white_check_mark: |
 | < 0.2.0 | :x: |
 
-### Reporting a Vulnerability & Response SLA
+### Reporting a Vulnerability & Response Targets
 
 If you discover a security vulnerability or potential key-custody bypass within `201miles-delegation-authority`, please report it privately:
 
-- **Security Team**: `security@open-bricks.org`
-- **Lead Maintainer**: `lukas@open-bricks.org` / `support@lukasgeiger.com`
-- **GitHub Security Advisories**: [Report a vulnerability](https://github.com/open201miles/201miles-delegation-authority/security/advisories)
+- **GitHub Security Advisories**: [Report a vulnerability](https://github.com/open201miles/201miles-delegation-authority/security/advisories/new)
+- **Fallback if that link shows no reporting form** (private reporting is not enabled for this repository): open a [detail-free security contact request](https://github.com/open201miles/201miles-delegation-authority/issues/new?title=Security%20contact%20request) that contains only the words "Security contact request" - no vulnerability details, logs, paths or data. A maintainer will then arrange a private channel.
 
-The security team commits to acknowledging valid vulnerability reports within **48 hours** (48h response SLA) and providing an initial risk and impact triage within **5 business days** (5-business-day triage commitment). We provide regular status updates until final remediation. Please do not open public GitHub issues for undisclosed security vulnerabilities.
+There is currently no monitored security mailbox; please do not report by e-mail.
+
+The maintainers aim to acknowledge valid vulnerability reports within **48 hours** (48h response target) and to provide an initial risk and impact triage within **5 business days** (5-business-day triage target). These are best-effort targets, not a contractual guarantee. We provide regular status updates until final remediation. Please do not open public GitHub issues for undisclosed security vulnerabilities.
 
 ---
 
@@ -64,12 +65,13 @@ The security team commits to acknowledging valid vulnerability reports within **
 | 0.2.x | :white_check_mark: |
 | < 0.2.0 | :x: |
 
-### Meldung von Sicherheitslücken & Reaktions-SLA
+### Meldung von Sicherheitslücken & Reaktionsziele
 
 Wenn Sie eine Sicherheitslücke oder einen potentiellen Schlüsselverwaltungs-Bypass in `201miles-delegation-authority` entdecken, melden Sie dies bitte vertraulich:
 
-- **Sicherheitsteam**: `security@open-bricks.org`
-- **Lead Maintainer**: `lukas@open-bricks.org` / `support@lukasgeiger.com`
-- **GitHub Security Advisories**: [Schwachstelle melden](https://github.com/open201miles/201miles-delegation-authority/security/advisories)
+- **GitHub Security Advisories**: [Schwachstelle melden](https://github.com/open201miles/201miles-delegation-authority/security/advisories/new)
+- **Ausweichweg, falls der Link kein Meldeformular zeigt** (private Meldungen sind für dieses Repository nicht aktiviert): Eröffnen Sie eine [detailfreie Kontaktanfrage](https://github.com/open201miles/201miles-delegation-authority/issues/new?title=Security%20contact%20request), die nur die Worte "Security contact request" enthält - keine Details zur Lücke, keine Logs, Pfade oder Daten. Ein Maintainer vereinbart dann einen privaten Kanal.
 
-Das Sicherheitsteam verpflichtet sich, valide Meldungen innerhalb von **48 Stunden** zu bestätigen (48h-Eingangsbestätigungs-SLA) und eine erste Risiko- und Impact-Triage innerhalb von **5 Werktagen** (5-Werktage-Triage-Zusage) durchzuführen. Wir stellen regelmäßige Status-Updates bis zur vollständigen Behebung bereit. Bitte öffnen Sie keine öffentlichen GitHub-Issues für noch ungeschlossene Sicherheitslücken.
+Derzeit gibt es kein überwachtes Security-Postfach; bitte nicht per E-Mail melden.
+
+Die Maintainer streben an, valide Meldungen innerhalb von **48 Stunden** zu bestätigen (48h-Eingangsbestätigungs-Ziel) und eine erste Risiko- und Impact-Triage innerhalb von **5 Werktagen** (5-Werktage-Triage-Ziel) durchzuführen. Das sind Bemühensziele, keine vertragliche Garantie. Wir stellen regelmäßige Status-Updates bis zur vollständigen Behebung bereit. Bitte öffnen Sie keine öffentlichen GitHub-Issues für noch ungeschlossene Sicherheitslücken.
