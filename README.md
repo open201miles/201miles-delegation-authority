@@ -3,18 +3,13 @@
 # 201miles-delegation-authority
 
 [![Version: 0.2.4](https://img.shields.io/badge/version-0.2.4-blue.svg)](https://github.com/open201miles/201miles-delegation-authority)
-[![CI: Passing](https://img.shields.io/badge/CI-Passing-brightgreen.svg)](https://github.com/open201miles/201miles-delegation-authority/actions/workflows/ci.yml)
-[![Tests: Pytest](https://img.shields.io/badge/Tests-Pytest%20Passing-brightgreen.svg)](tests/)
 [![Python: 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/downloads/)
 [![Platforms: Linux | Windows | macOS](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg)](https://github.com/open201miles/201miles-delegation-authority)
-[![Privacy: 100% Offline | Zero-Egress](https://img.shields.io/badge/privacy-100%25%20Offline%20%7C%20Zero--Egress-success.svg)](SECURITY.md)
 [![Security: Local-First | Cryptographic Delegation](https://img.shields.io/badge/security-Local--First%20%7C%20Delegation-blueviolet.svg)](SECURITY.md)
-[![Security SLA: 48h response | 5d triage](https://img.shields.io/badge/Security%20SLA-48h%20response%20%7C%205d%20triage-blue.svg)](SECURITY.md)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![LLM-Ready: llms.txt](https://img.shields.io/badge/LLM--Ready-llms.txt-orange.svg)](llms.txt)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![Third-Party Licenses: Audited](https://img.shields.io/badge/Third--Party%20Licenses-Audited-blue.svg)](THIRD_PARTY_LICENSES.md)
 [![Ecosystem: open201miles](https://img.shields.io/badge/Ecosystem-open201miles-purple.svg)](https://github.com/open201miles)
 [![Umbrella: open--bricks](https://img.shields.io/badge/Umbrella-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![Last Checked: 2026-09-22](https://img.shields.io/badge/last%20checked-2026--09--22-informational.svg)](CHANGELOG.md)
@@ -33,7 +28,7 @@
 - [3. System Architecture & Authority Flow](#sec-03)
 - [4. Cryptographic Grant Issuance Lifecycle](#sec-04)
 - [5. Governance & Runtime Invariants](#sec-05)
-- [6. Comparative Matrix vs. Alternatives](#sec-06)
+- [6. At a glance](#sec-06)
 - [7. CLI Usage & Commands](#sec-07)
 - [8. Security Policy & Zero-Egress SLAs](#sec-08)
 - [9. Sibling Tools & Ecosystem Matrix](#sec-09)
@@ -166,22 +161,20 @@ sequenceDiagram
 | **Cross-Platform Operating Parity** | Platform | Strict behavioral and cryptographic parity across Windows (PowerShell/Cmd), Linux, and macOS runtimes |
 
 <a id="sec-06"></a><a id="comparative-matrix-vs-alternatives"></a>
-## Comparative Matrix vs. Alternatives
+## At a glance
 
-The table below contrasts `201miles-delegation-authority` against conventional authorization, delegation, and identity paradigms across 10 architectural and governance dimensions:
-
-| Dimension / Requirement | 201miles-delegation-authority | Cloud IAM (AWS STS / GCP) | OAuth 2.0 / Token Exchange (RFC 8693) | SPIFFE / SPIRE Workload API | Ad-hoc API Keys / Bearer Tokens |
-|---|---|---|---|---|---|
-| **1. Zero-Egress / 100% Offline (`INV-LOCAL-01`)** | **Yes** (100% offline, local primitives) | No (requires external cloud endpoints) | Rarely (requires central auth server) | Partial (local node agent required) | No (central validation required) |
-| **2. Content-Bound Nonces (`INV-RECEIPT-05`)** | **Yes** (deterministic SHA-256 payload binding) | No (random session tokens) | No (opaque strings or random nonces) | No (SVIDs bound to workload attributes) | No (static shared secrets) |
-| **3. Disjoint Cryptographic Roles (`INV-DISJOINT-04`)** | **Yes** (activation keys != capture signer) | No (single unified STS issuer) | Role-based, rarely cryptographically disjoint | Via trust domain federation | No (no role separation) |
-| **4. Unprivileged Execution (`INV-UNPRIV-02`)** | **Yes** (`RunAsInvoker`, pure user-space) | N/A (hosted cloud service) | N/A (network service) | No (daemon requires root/admin rights) | Yes (unstructured strings) |
-| **5. Path-Free Key Descriptors (`INV-CUSTODY-03`)** | **Yes** (strict traversal protection) | N/A (ARNs/URIs) | N/A (opaque identifiers) | SPIFFE IDs (URIs) | None (unvalidated strings) |
-| **6. Safe Non-Activating Defaults (`INV-DEFAULT-08`)** | **Yes** (`capture_active: false`) | No (tokens active immediately) | No (access tokens active on issuance) | No (SVIDs directly usable) | Immediately active |
-| **7. Deterministic CLI Planning (`INV-BOUNDED-07`)** | **Yes** (`issue-plan` offline dry-run) | Partial (`--dry-run` flag) | No (interactive endpoints only) | CLI exists, but not pure offline planning | None |
-| **8. Standardized JSON-Schema (`INV-METADATA-06`)** | **Yes** (`module manifest` + v1 schemas) | Proprietary JSON structures | JWT / RFC 7519 specifications | x509 / JWT SVIDs | Unstructured |
-| **9. Single-Use Ledger Boundary (`INV-LEDGER-09`)** | **Yes** (consumption at collector) | No (integrated TTL/revocation) | Token Revocation Lists / Introspection | Time-based TTL expiration | No single-use tracking |
-| **10. Cross-Platform Parity (`INV-PLATFORM-10`)** | **Yes** (Windows, macOS, Linux parity) | Platform-independent HTTP APIs | Platform-independent HTTP APIs | Linux-first (limited Windows support) | Platform-independent |
+| Dimension / Requirement | 201miles-delegation-authority |
+|---|---|
+| **1. Zero-Egress / 100% Offline (`INV-LOCAL-01`)** | **Yes** (100% offline, local primitives) |
+| **2. Content-Bound Nonces (`INV-RECEIPT-05`)** | **Yes** (deterministic SHA-256 payload binding) |
+| **3. Disjoint Cryptographic Roles (`INV-DISJOINT-04`)** | **Yes** (activation keys != capture signer) |
+| **4. Unprivileged Execution (`INV-UNPRIV-02`)** | **Yes** (`RunAsInvoker`, pure user-space) |
+| **5. Path-Free Key Descriptors (`INV-CUSTODY-03`)** | **Yes** (strict traversal protection) |
+| **6. Safe Non-Activating Defaults (`INV-DEFAULT-08`)** | **Yes** (`capture_active: false`) |
+| **7. Deterministic CLI Planning (`INV-BOUNDED-07`)** | **Yes** (`issue-plan` offline dry-run) |
+| **8. Standardized JSON-Schema (`INV-METADATA-06`)** | **Yes** (`module manifest` + v1 schemas) |
+| **9. Single-Use Ledger Boundary (`INV-LEDGER-09`)** | **Yes** (consumption at collector) |
+| **10. Cross-Platform Parity (`INV-PLATFORM-10`)** | **Yes** (Windows, macOS, Linux parity) |
 
 <a id="sec-07"></a><a id="cli-usage--commands"></a>
 ## CLI Usage & Commands
@@ -324,4 +317,4 @@ For the complete dependency audit, license texts, and compliance disclosures, se
 
 This software is provided free of charge as an open-source contribution under the MIT License. In accordance with German statutory law governing gratuitous contracts and services (**§ 521 BGB - Gefälligkeitsrecht / Haftung des Schenkers**), the liability of the author and contributors is strictly limited to cases of intentional misconduct (*Vorsatz*) and gross negligence (*grobe Fahrlässigkeit*).
 
-The authors assume no liability for indirect, incidental, or consequential damages resulting from the use, integration, or cryptographic operations of this software. Verification of suitability for production deployment, secure key management, and cryptographic custody resides exclusively with the deploying entity. For security inquiries, private disclosures, and our 48-hour response SLA commitment, refer to [`SECURITY.md`](SECURITY.md).
+The authors assume no liability for indirect, incidental, or consequential damages resulting from the use, integration, or cryptographic operations of this software. Verification of suitability for production deployment, secure key management, and cryptographic custody resides exclusively with the deploying entity. For security inquiries, private disclosures, and our 48-hour response SLA goal, refer to [`SECURITY.md`](SECURITY.md).

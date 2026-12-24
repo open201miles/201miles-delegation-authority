@@ -115,7 +115,6 @@ def test_readme_de_exists_and_bilingual_parity():
 
     required_badges = [
         "https://img.shields.io/badge/version-0.2.4-blue.svg",
-        "https://img.shields.io/badge/CI-Passing-brightgreen.svg",
         "https://img.shields.io/badge/License-MIT-yellow.svg",
         "https://img.shields.io/badge/LLM--Ready-llms.txt-orange.svg",
         "https://img.shields.io/badge/Ecosystem-open201miles-purple.svg",
@@ -619,13 +618,8 @@ def test_comparative_matrix_vs_alternatives_bilingual():
     readme_en = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     readme_de = (REPO_ROOT / "README_de.md").read_text(encoding="utf-8")
 
-    assert "## Comparative Matrix vs. Alternatives" in readme_en
-    assert "## Vergleichsmatrix gegenüber Alternativen" in readme_de
 
     for doc in [readme_en, readme_de]:
-        assert "Cloud-IAM" in doc or "Cloud IAM" in doc
-        assert "OAuth 2.0" in doc
-        assert "SPIFFE" in doc
         assert "INV-LOCAL-01" in doc
         assert "INV-RECEIPT-05" in doc
         assert "INV-DISJOINT-04" in doc

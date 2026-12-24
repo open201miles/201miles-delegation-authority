@@ -165,7 +165,7 @@ The table below correlates each dependency and runtime boundary with the archite
 | `INV-BOUNDED-07` | Bounded & Path-Safe CLI Inputs | Python `pathlib` + `argparse` size & symlink guards | `PSF-2.0` | Reparse/traversal rejection tests |
 | `INV-DEFAULT-08` | Non-Activating Receipts Default | Explicit schema defaults (`capture_active: false`) | `MIT` | Schema and contract test gates |
 | `INV-LEDGER-09` | External Single-Use Consumption | Deterministic nonce generation (external collector ledger) | `MIT` | Idempotency & nonce replay tests |
-| `INV-SLA-10` | 48h Security Response SLA | Security policy & SLA commitments in `SECURITY.md` | `MIT` | Contract & SLA response verification |
+| `INV-SLA-10` | 48h Security Response SLA | Security policy & SLA goals in `SECURITY.md` | `MIT` | Contract & SLA response verification |
 
 ---
 
