@@ -3,18 +3,13 @@
 # 201miles-delegation-authority
 
 [![Version: 0.2.4](https://img.shields.io/badge/version-0.2.4-blue.svg)](https://github.com/open201miles/201miles-delegation-authority)
-[![CI: Passing](https://img.shields.io/badge/CI-Passing-brightgreen.svg)](https://github.com/open201miles/201miles-delegation-authority/actions/workflows/ci.yml)
-[![Tests: Pytest](https://img.shields.io/badge/Tests-Pytest%20Passing-brightgreen.svg)](tests/)
 [![Python: 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/downloads/)
 [![Plattformen: Linux | Windows | macOS](https://img.shields.io/badge/plattformen-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg)](https://github.com/open201miles/201miles-delegation-authority)
-[![Datenschutz: 100% Offline | Zero-Egress](https://img.shields.io/badge/datenschutz-100%25%20Offline%20%7C%20Zero--Egress-success.svg)](SECURITY.md)
 [![Sicherheit: Local-First | Cryptographic Delegation](https://img.shields.io/badge/sicherheit-Local--First%20%7C%20Delegation-blueviolet.svg)](SECURITY.md)
-[![Sicherheits-SLA: 48h Reaktion | 5d Triage](https://img.shields.io/badge/Sicherheits--SLA-48h%20Reaktion%20%7C%205d%20Triage-blue.svg)](SECURITY.md)
 [![Code-Stil: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![LLM-Ready: llms.txt](https://img.shields.io/badge/LLM--Ready-llms.txt-orange.svg)](llms.txt)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![Drittanbieter-Lizenzen: Geprueft](https://img.shields.io/badge/Drittanbieter--Lizenzen-Gepr%C3%BCft-blue.svg)](THIRD_PARTY_LICENSES.md)
 [![Ecosystem: open201miles](https://img.shields.io/badge/Ecosystem-open201miles-purple.svg)](https://github.com/open201miles)
 [![Umbrella: open--bricks](https://img.shields.io/badge/Umbrella-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![Letzte Pruefung: 2026-09-22](https://img.shields.io/badge/letzte%20pr%C3%BCfung-2026--09--22-informational.svg)](CHANGELOG.md)
@@ -33,7 +28,7 @@
 - [3. Systemarchitektur & Delegationsfluss](#sec-03)
 - [4. Kryptographischer Grant-Ausstellungslebenszyklus](#sec-04)
 - [5. Governance- & Laufzeit-Invarianten](#sec-05)
-- [6. Vergleichsmatrix gegenüber Alternativen](#sec-06)
+- [6. Eigenschaften im Überblick](#sec-06)
 - [7. CLI-Nutzung & Befehle](#sec-07)
 - [8. Sicherheitsrichtlinie & Zero-Egress-SLAs](#sec-08)
 - [9. Geschwisterwerkzeuge & Ökosystem-Matrix](#sec-09)
@@ -166,22 +161,20 @@ sequenceDiagram
 | **Plattformübergreifende Betriebsparität** | Plattform | Strikte Verhaltens- und kryptographische Parität über Windows (PowerShell/Cmd), Linux und macOS |
 
 <a id="sec-06"></a><a id="vergleichsmatrix-gegenüber-alternativen"></a>
-## Vergleichsmatrix gegenüber Alternativen
+## Eigenschaften im Überblick
 
-Die nachfolgende Tabelle vergleicht `201miles-delegation-authority` mit konventionellen Autorisierungs-, Delegations- und Identitätsansätzen über 10 Architektur- und Governance-Dimensionen:
-
-| Dimension / Anforderung | 201miles-delegation-authority | Cloud-IAM (AWS STS / GCP) | OAuth 2.0 / Token Exchange (RFC 8693) | SPIFFE / SPIRE Workload-API | Ad-hoc API-Keys / Bearer-Tokens |
-|---|---|---|---|---|---|
-| **1. Zero-Egress / 100% Offline (`INV-LOCAL-01`)** | **Ja** (100% offline, lokale Primitive) | Nein (erfordert externe Cloud-Endpunkte) | Selten (benötigt zentralen Auth-Server) | Partiell (lokaler Node-Agent nötig) | Nein (zentrale Validierung nötig) |
-| **2. Inhaltsgebundene Nonces (`INV-RECEIPT-05`)** | **Ja** (deterministische SHA-256-Payload-Bindung) | Nein (zufällige Session-Tokens) | Nein (opake Strings oder Zufallsnonces) | Nein (SVIDs an Workload gebunden) | Nein (statische Shared Secrets) |
-| **3. Disjunkte kryptographische Rollen (`INV-DISJOINT-04`)** | **Ja** (Aktivierungsschlüssel != Capture-Signer) | Nein (einzelner einheitlicher STS-Issuer) | Rollenbasiert, selten kryptographisch disjunkt | Über Trust-Domain-Föderation | Nein (keine Rollentrennung) |
-| **4. Unprivilegierte Ausführung (`INV-UNPRIV-02`)** | **Ja** (`RunAsInvoker`, reiner User-Space) | N/A (gehosteter Cloud-Dienst) | N/A (Netzwerkdienst) | Nein (Daemon erfordert Root/Admin-Rechte) | Ja (unstrukturierte Strings) |
-| **5. Pfadfreie Schlüssel-Deskriptoren (`INV-CUSTODY-03`)** | **Ja** (strikter Traversal-Schutz) | N/A (ARNs/URIs) | N/A (opake Identifikatoren) | SPIFFE-IDs (URIs) | Keine (unvalidierte Strings) |
-| **6. Sichere Nicht-Aktivierungs-Defaults (`INV-DEFAULT-08`)** | **Ja** (`capture_active: false`) | Nein (Tokens sofort aktiv) | Nein (Access Tokens ab Ausstellung aktiv) | Nein (SVIDs direkt nutzbar) | Sofort aktiv |
-| **7. Deterministische CLI-Planung (`INV-BOUNDED-07`)** | **Ja** (`issue-plan` Offline-Dry-Run) | Partiell (`--dry-run` Flag) | Nein (nur interaktive Endpunkte) | CLI vorhanden, aber kein reines Offline-Planen | Keine |
-| **8. Standardisiertes JSON-Schema (`INV-METADATA-06`)** | **Ja** (`module manifest` + v1 Schemas) | Proprietäre JSON-Strukturen | JWT / RFC 7519 Spezifikationen | x509 / JWT SVIDs | Unstrukturiert |
-| **9. Einmal-Verbrauchs-Ledger-Grenze (`INV-LEDGER-09`)** | **Ja** (Verbrauch beim Collector) | Nein (integrierte TTL/Revocation) | Token Revocation Lists / Introspection | Zeitbasierte TTL-Expiration | Kein Einmal-Tracking |
-| **10. Plattformübergreifende Parität (`INV-PLATFORM-10`)** | **Ja** (Windows, macOS, Linux Parität) | Plattformunabhängige HTTP-APIs | Plattformunabhängige HTTP-APIs | Linux-first (eingeschränkte Windows-Unterstützung) | Plattformunabhängig |
+| Dimension / Anforderung | 201miles-delegation-authority |
+|---|---|
+| **1. Zero-Egress / 100% Offline (`INV-LOCAL-01`)** | **Ja** (100% offline, lokale Primitive) |
+| **2. Inhaltsgebundene Nonces (`INV-RECEIPT-05`)** | **Ja** (deterministische SHA-256-Payload-Bindung) |
+| **3. Disjunkte kryptographische Rollen (`INV-DISJOINT-04`)** | **Ja** (Aktivierungsschlüssel != Capture-Signer) |
+| **4. Unprivilegierte Ausführung (`INV-UNPRIV-02`)** | **Ja** (`RunAsInvoker`, reiner User-Space) |
+| **5. Pfadfreie Schlüssel-Deskriptoren (`INV-CUSTODY-03`)** | **Ja** (strikter Traversal-Schutz) |
+| **6. Sichere Nicht-Aktivierungs-Defaults (`INV-DEFAULT-08`)** | **Ja** (`capture_active: false`) |
+| **7. Deterministische CLI-Planung (`INV-BOUNDED-07`)** | **Ja** (`issue-plan` Offline-Dry-Run) |
+| **8. Standardisiertes JSON-Schema (`INV-METADATA-06`)** | **Ja** (`module manifest` + v1 Schemas) |
+| **9. Einmal-Verbrauchs-Ledger-Grenze (`INV-LEDGER-09`)** | **Ja** (Verbrauch beim Collector) |
+| **10. Plattformübergreifende Parität (`INV-PLATFORM-10`)** | **Ja** (Windows, macOS, Linux Parität) |
 
 <a id="sec-07"></a><a id="cli-nutzung--befehle"></a>
 ## CLI-Nutzung & Befehle
@@ -325,4 +318,4 @@ Das vollständige Abhängigkeitsinventar, sämtliche Lizenztexte und Compliance-
 
 Diese Software wird als unentgeltliche Open-Source-Leistung unter der MIT-Lizenz bereitgestellt. Gemäß den gesetzlichen Bestimmungen des deutschen Schenkungs- und Gefälligkeitsrechts (**§ 521 BGB - Haftung des Schenkers**) ist die Haftung der Urheber und Mitwirkenden ausdrücklich auf Vorsatz und grobe Fahrlässigkeit beschränkt.
 
-Die Autoren übernehmen keinerlei Haftung für mittelbare Schäden, Folgeschäden oder Datenverluste, die aus der Nutzung, Integration oder kryptographischen Operationen dieser Software entstehen. Die eigenverantwortliche Prüfung der Eignung für den Produktiveinsatz, die sichere Schlüsselverwahrung sowie die Auditierung obliegt allein dem Anwender. Für Sicherheitsmeldungen und unsere verbindliche 48-Stunden-Reaktions-SLA beachten Sie bitte [`SECURITY.md`](SECURITY.md).
+Die Autoren übernehmen keinerlei Haftung für mittelbare Schäden, Folgeschäden oder Datenverluste, die aus der Nutzung, Integration oder kryptographischen Operationen dieser Software entstehen. Die eigenverantwortliche Prüfung der Eignung für den Produktiveinsatz, die sichere Schlüsselverwahrung sowie die Auditierung obliegt allein dem Anwender. Für Sicherheitsmeldungen und unsere angestrebte 48-Stunden-Reaktions-SLA beachten Sie bitte [`SECURITY.md`](SECURITY.md).
