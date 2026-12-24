@@ -618,7 +618,6 @@ def test_comparative_matrix_vs_alternatives_bilingual():
     readme_en = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     readme_de = (REPO_ROOT / "README_de.md").read_text(encoding="utf-8")
 
-
     for doc in [readme_en, readme_de]:
         assert "INV-LOCAL-01" in doc
         assert "INV-RECEIPT-05" in doc
